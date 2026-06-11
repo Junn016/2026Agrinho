@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>EcoStation Inteligente</title>
+
+
+<style>
+
+
+*{
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+
+
+body{
+
+margin:0;
+background:#eef8ef;
+color:#222;
+transition:.3s;
+
+}
+
+
+
+.dark{
+
+background:#101010;
+color:white;
+
+}
+
+
+
+
+header{
+
+padding:30px;
+background:linear-gradient(135deg,#2e7d32,#81c784);
+color:white;
+text-align:center;
+
+}
+
+
+
+.logo{
+
+font-size:35px;
+
+}
+
+
+button{
+
+padding:10px 18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:5px;
+
+}
+
+
+
+.btn{
+
+background:#2e7d32;
+color:white;
+
+}
+
+
+
+
+.banner{
+
+width:90%;
+max-height:250px;
+object-fit:cover;
+border-radius:20px;
+
+}
+
+
+
+section{
+
+padding:30px;
+
+}
+
+
+
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+
+}
+
+
+
+.card,
+.sensor-card,
+.quiz-box,
+.game-container{
+
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 15px #0002;
+
+}
+
+
+
+.dark .card,
+.dark .sensor-card,
+.dark .quiz-box,
+.dark .game-container{
+
+background:#222;
+
+}
+
+
+
+.bar{
+
+height:20px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+
+}
+
+
+.bar div{
+
+height:100%;
+background:#4caf50;
+width:50%;
+
+}
+
+
+
+
+.circle{
+
+width:120px;
+height:120px;
+border-radius:50%;
+background:#29b6f6;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:25px;
+
+}
+
+
+
+
+.grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+
+}
+
+
+
+#carousel{
+
+text-align:center;
+font-size:80px;
+
+}
+
+
+
+
+.quiz-options button{
+
+display:block;
+width:100%;
+margin:10px;
+
+}
+
+
+
+
+#game-area{
+
+height:250px;
+background:#87ceeb;
+border-radius:20px;
+position:relative;
+
+}
+
+
+
+#sun{
+
+position:absolute;
+font-size:45px;
+background:none;
+
+}
+
+
+
+
+footer{
+
+text-align:center;
+padding:20px;
+background:#2e7d32;
+color:white;
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<header>
+
+
+<h1 class="logo">
+🌱 Agrinho EcoStation
+</h1>
+
+
+<h2>
+Monitoramento Ambiental Inteligente
+</h2>
+
+
+
+<p>
+Temperatura, ar, solo e luminosidade em tempo real
+</p>
+
+
+<img class="banner"
+src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+
+
+
+<br>
+
+
+<button onclick="document.body.classList.toggle('dark')">
+🌙 Modo Escuro
+</button>
+
+
+<button onclick="aumentar()">
+A+
+</button>
+
+
+<button onclick="diminuir()">
+A-
+</button>
+
+
+
+</header>
+
+
+
+
+
+<section>
+
+
+<h2>
+📡 Sensores em Tempo Real
+</h2>
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+<h2>🌡 Temperatura</h2>
+
+<h1>
+<span id="temp">25</span> °C
+</h1>
+
+<div class="bar">
+<div id="tempBar"></div>
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h2>💧 Umidade Ar</h2>
+
+<h1>
+<span id="air">60</span> %
+</h1>
+
+
+<div class="bar">
+<div id="airBar"></div>
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>🌱 Solo</h2>
+
+<h1>
+
+<span id="soil">70</span> %
+
+</h1>
+
+
+<div class="bar">
+<div id="soilBar"></div>
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>💡 Luz</h2>
+
+<h1>
+
+<span id="light">80</span> %
+
+</h1>
+
+
+<div class="bar">
+<div id="lightBar"></div>
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+🖼 Galeria Ambiental
+</h2>
+
+
+<div id="carousel">
+
+🌳
+
+</div>
+
+
+<button onclick="nextImage()">
+Próxima imagem
+</button>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+❓ Quiz Ambiental
+</h2>
+
+
+
+<div class="quiz-box">
+
+
+<h3 id="question">
+Clique iniciar
+</h3>
+
+
+<div class="quiz-options"
+id="options">
+
+</div>
+
+
+
+<p>
+Pontos:
+<span id="points">
+0
+</span>
+</p>
+
+
+
+<button onclick="startQuiz()">
+
+Iniciar Quiz
+
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+🎮 Mini Game Capture a Energia
+</h2>
+
+
+
+<div class="game-container">
+
+
+<p>
+
+Clique no sol antes do tempo acabar!
+
+</p>
+
+
+<h3>
+
+Pontos:
+<span id="score">
+0
+</span>
+
+Tempo:
+<span id="time">
+20
+</span>
+
+</h3>
+
+
+
+<div id="game-area">
+
+<button id="sun"
+onclick="hitSun()">
+☀️
+</button>
+
+
+</div>
+
+
+<button onclick="startGame()">
+Começar
+</button>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<footer>
+
+EcoStation Inteligente © 2026
+
+</footer>
+
+
+
+
+
+
+<script>
+
+
+// SENSORES
+
+
+function sensors(){
+
+
+let t=Math.floor(Math.random()*20)+15;
+
+let a=Math.floor(Math.random()*40)+40;
+
+let s=Math.floor(Math.random()*40)+40;
+
+let l=Math.floor(Math.random()*40)+60;
+
+
+
+temp.innerHTML=t;
+air.innerHTML=a;
+soil.innerHTML=s;
+light.innerHTML=l;
+
+
+
+tempBar.style.width=t+"%";
+airBar.style.width=a+"%";
+soilBar.style.width=s+"%";
+lightBar.style.width=l+"%";
+
+
+}
+
+
+
+setInterval(sensors,2000);
+
+
+
+
+// FONTE
+
+
+let size=16;
+
+
+function aumentar(){
+
+size++;
+document.body.style.fontSize=size+"px";
+
+}
+
+
+function diminuir(){
+
+size--;
+document.body.style.fontSize=size+"px";
+
+}
+
+
+
+
+
+// CARROSSEL
+
+
+let images=[
+"🌳",
+"🌎",
+"🌱",
+"☀️"
+];
+
+
+let pos=0;
+
+
+function nextImage(){
+
+pos++;
+
+if(pos>=images.length)
+pos=0;
+
+
+carousel.innerHTML=images[pos];
+
+}
+
+
+
+
+
+// QUIZ
+
+
+let quiz=[
+
+["Qual sensor mede temperatura?",
+["DHT11","LDR","LCD"],
+0],
+
+
+["Qual mede luz?",
+["LDR","Motor","GPS"],
+0],
+
+
+["Solo seco indica?",
+["Pouca água","Muito frio","Mais energia"],
+0],
+
+
+["Umidade é medida em?",
+["%","Volts","Metro"],
+0]
+
+
+];
+
+
+let q=0;
+let points=0;
+
+
+function startQuiz(){
+
+showQuestion();
+
+}
+
+
+
+function showQuestion(){
+
+
+question.innerHTML=quiz[q][0];
+
+
+options.innerHTML="";
+
+
+quiz[q][1].forEach((x,i)=>{
+
+
+options.innerHTML+=
+
+`<button onclick="answer(${i})">${x}</button>`;
+
+
+});
+
+
+}
+
+
+
+
+function answer(x){
+
+
+if(x==quiz[q][2]){
+
+points+=10;
+
+}
+
+
+points.innerHTML=points;
+
+
+q++;
+
+
+if(q>=quiz.length){
+
+question.innerHTML="🏆 Finalizado!";
+
+options.innerHTML="";
+
+}else{
+
+showQuestion();
+
+}
+
+
+}
+
+
+
+
+
+
+
+// GAME
+
+
+let gameScore=0;
+
+let gameTime=20;
+
+let timer;
+
+
+
+function startGame(){
+
+
+gameScore=0;
+gameTime=20;
+
+
+
+timer=setInterval(()=>{
+
+
+gameTime--;
+
+time.innerHTML=gameTime;
+
+
+if(gameTime<=0)
+clearInterval(timer);
+
+
+
+},1000);
+
+
+}
+
+
+
+function hitSun(){
+
+
+gameScore++;
+
+score.innerHTML=gameScore;
+
+
+sun.style.left=Math.random()*200+"px";
+sun.style.top=Math.random()*150+"px";
+
+
+}
+
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
